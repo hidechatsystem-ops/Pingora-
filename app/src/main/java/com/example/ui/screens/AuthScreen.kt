@@ -375,9 +375,12 @@ fun AuthScreen(
                         onClick = {
                             scope.launch {
                                 runCatching {
+                                    check(!com.example.BuildConfig.GOOGLE_WEB_CLIENT_ID.contains("YOUR_GOOGLE_WEB_CLIENT_ID")) {
+                                        "Google Web Client ID is not configured"
+                                    }
                                     val credentialManager = CredentialManager.create(context)
                                     val googleIdOption = GetSignInWithGoogleOption.Builder(
-                                        serverClientId = "634560990274-webapp.apps.googleusercontent.com"
+                                        serverClientId = com.example.BuildConfig.GOOGLE_WEB_CLIENT_ID
                                     ).build()
 
                                     val request = GetCredentialRequest.Builder()

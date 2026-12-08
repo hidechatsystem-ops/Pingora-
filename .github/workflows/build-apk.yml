@@ -30,12 +30,14 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           WEBRTC_TURN_URL: ${{ secrets.WEBRTC_TURN_URL }}
+          GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
         run: |
           if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
             {
               echo "SUPABASE_URL=$SUPABASE_URL"
               echo "SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY"
               echo "WEBRTC_TURN_URL=${WEBRTC_TURN_URL:-stun:stun.l.google.com:19302,stun:stun1.l.google.com:19302}"
+              echo "GOOGLE_WEB_CLIENT_ID=${GOOGLE_WEB_CLIENT_ID:-YOUR_GOOGLE_WEB_CLIENT_ID}"
             } > .env
             echo "Using Supabase values from repository secrets."
           else
@@ -43,8 +45,13 @@ jobs:
           fi
 
       - name: Create debug keystore
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
         run: |
-          if [ ! -f debug.keystore ]; then
+          if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            echo "$DEBUG_KEYSTORE_BASE64" | base64 -d > debug.keystore
+            echo "Using stable debug keystore from repository secrets."
+          elif [ ! -f debug.keystore ]; then
             keytool -genkeypair -v -keystore debug.keystore -storepass android \
               -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 \
               -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
