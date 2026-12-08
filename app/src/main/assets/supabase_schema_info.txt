@@ -1,0 +1,6 @@
+-- PINGORA Supabase SQL Schema (Copy into Supabase SQL Editor)
+-- See /supabase/schema.sql in project root for full documented script.
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+-- Tables: profiles, user_presence, friendships, friend_requests, blocked_users,
+-- conversations, conversation_members, messages, message_receipts, typing_status,
+-- statuses, status_views, notifications, call_history, call_signals.

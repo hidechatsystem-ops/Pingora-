@@ -1,0 +1,6 @@
+{
+  "name": "PINGORA",
+  "description": "Chat • Connect • Share — Real-time messaging, voice messages, 24h status updates, and WebRTC voice & video calling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
